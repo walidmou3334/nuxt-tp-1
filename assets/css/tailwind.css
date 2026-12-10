@@ -3,15 +3,33 @@
 @tailwind utilities;
 
 body {
-  @apply bg-gray-50;
+    @apply bg-gray-50 text-slate-800 antialiased;
+    font-family: "Segoe UI", sans-serif;
 }
 
 @layer components {
-  .btn {
-    @apply bg-[#12b488] text-white px-3 py-2 rounded-md text-sm text-white;
-  }
+    .btn {
+        @apply inline-block bg-[#12b488] text-white
+        px-5 py-3 rounded-lg text-sm font-semibold
+        hover:bg-[#0e9672] transition-colors duration-200;
+    }
 
-  .card{
-    @apply p-3 rounded-md bg-white shadow-md h-full
-  }
+    .card {
+        @apply p-5 rounded-xl bg-white shadow-sm
+        border border-gray-200 h-full
+        hover:shadow-md transition-shadow duration-300;
+    }
+
+    .section-title {
+        @apply text-3xl font-bold text-slate-800 mb-6;
+    }
+
+    .nav-link {
+        @apply text-sm font-medium text-slate-600
+        hover:text-[#12b488] transition-colors;
+    }
+}
+
+.nav-link.router-link-exact-active {
+    color: #12b488;
 }

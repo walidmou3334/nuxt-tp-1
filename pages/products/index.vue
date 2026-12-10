@@ -1,42 +1,54 @@
-<template> 
+<template>
     <div>
-        <div class="grid grid-cols-4 gap-5">
-            <!-- Dans ce DIV on utilise une boucle pour 
-                parcourir les différents produits et les afficher dans
-                un composant (ProductCard)  
-            -->
-            <div>
-                <!-- we don t need to register a new component since it exist on components 
-                     folder, NUXT does it automatically for us 
-                -->
-                <!-- Chaque ProductCard accept une props qui est le produit actuel-->
-                
+
+        <h2>Our Products</h2>
+
+        <p v-if="pending">
+            Loading products...
+        </p>
+
+        <p v-else-if="error" class="text-red-500">
+            Unable to load products.
+        </p>
+
+        <div
+            v-else
+            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"
+        >
+
+            <div
+                v-for="product in products"
+                :key="product.id"
+            >
+                <ProductCard :product="product" />
             </div>
+
         </div>
+
     </div>
-  
 </template>
 
 <script setup>
-    /**
-     * Mettez le code adéquat pour permettre à products/index.vue 
-     * d'avoir le layout Product.vue
-     */
+definePageMeta({
+    layout: 'product'
+})
 
-    
-    /**
-     * Dans cette partie utiliser le code adequat pour 
-     * récupérer le données des produits depuis fakestoreapi.com
-     */
+const {
+    data: products,
+    pending,
+    error
+} = await useFetch(
+    'https://fakestoreapi.com/products'
+)
 </script>
 
 <style scoped>
-    p {
-        margin: 20px 0;
-    }
+p {
+    margin: 20px 0;
+}
 
-    h2 {
-        margin-bottom: 20px;
-        font-size: 32px;
-    }
+h2 {
+    margin-bottom: 20px;
+    font-size: 32px;
+}
 </style>
