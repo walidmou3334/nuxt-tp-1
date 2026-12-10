@@ -7,9 +7,13 @@
             Loading products...
         </p>
 
-        <p v-else-if="error" class="text-red-500">
-            Unable to load products.
-        </p>
+        <div v-else-if="error" class="text-red-500">
+            <p>Unable to load products.</p>
+
+            <button class="btn" @click="refresh()">
+                Try again
+            </button>
+        </div>
 
         <div
             v-else
@@ -36,9 +40,14 @@ definePageMeta({
 const {
     data: products,
     pending,
-    error
+    error,
+    refresh
 } = await useFetch(
-    'https://fakestoreapi.com/products'
+    'https://fakestoreapi.com/products',
+    {
+        server: false,
+        default: () => []
+    }
 )
 </script>
 
